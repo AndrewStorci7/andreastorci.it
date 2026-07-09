@@ -68,9 +68,9 @@ const PageSelector = ({
                 <h1>{currentPage.title}</h1>
                 {currentPage.subtitle && <h3>- {currentPage.subtitle}</h3>}
             </div>
-            <div className="min-h-300px">
+            {/* <div className="min-h-300px">
                 <NewsWrapper className="center" />
-            </div>
+            </div> */}
             {renderPage(page)}
         </>
     )

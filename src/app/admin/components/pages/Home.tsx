@@ -10,17 +10,20 @@ const HomePage = () => {
             <div className="min-h-300px">
                 <NewsWrapper className="center" />
             </div> */}
-            <div className="grid grid-col-3 min-h-400pxi h-fit">
+            <div className="h-fit">
                 <VisitLogWrapper 
-                    className="grid-span-2 w-100i h-100i" 
+                    className="w-100i h-100i" 
                     title={"Storico visualizzazioni pagine"} 
                     type="visits" 
                     range="month" 
                 />
+                
+            </div>
+            <div className="h-fit">
                 <VisitLogWrapper 
                     className="w-100i h-100i" 
                     title={"Paesi raggiunti"} 
-                    width={500} 
+                    // width={1000} 
                     type="country" 
                     range="week"
                 />

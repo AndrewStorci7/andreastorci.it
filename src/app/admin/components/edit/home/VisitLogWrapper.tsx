@@ -231,8 +231,9 @@ const VisitLogWrapper = ({
                     <h3>{title}</h3>
                     {/* Messaggi d'errore */}
                     {msgIpapiSaturated && 
-                        (<div className="error-message flex center gap-4">
-                            <MessageSquareWarning width={15} height={15} />
+                        (<div className="error-message flex center">
+                            {/* <MessageSquareWarning width={15} height={15} /> */}
+                            {/* <div className="cancel-divisor" /> */}
                             <p>Chiamate all&apos;API <span className="bold">ipapi</span>, saturate!</p>
                         </div>)
                     }

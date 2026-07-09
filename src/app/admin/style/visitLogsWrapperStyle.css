@@ -13,11 +13,28 @@
 }
 
 .error-message {
-    border-radius: 20px;
-    padding: 8px 10px;
+    position: relative;
+    border-radius: 5px;
+    padding: 8px 10px 8px 12px;
     /* box-shadow: ; */
-    background-color: var(--cancel);
+    background-color: var(--cancel-light);
     color: var(--white);
     font-size: 12px;
     width: fit-content;
+}
+
+.error-message::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    width: 3px;
+    height: 75%;
+    background-color: var(--cancel);
+    border-radius: 50px;
+}
+
+.cancel-divisor {
+    width: 2px;
+    height: 15px;
+    background-color: var(--cancel);
 }
