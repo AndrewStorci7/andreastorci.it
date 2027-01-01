@@ -7,7 +7,7 @@ const PROTECTED_PATHS = [
     '/api/delete',
     '/api/translate',
     '/api/admin',
-    '/api/data/addSkill',
+    '/api/data/add', // prefisso: copre addSkill, addProject e le future add*
     '/api/files/upload',
     '/api/files/remove'
 ];

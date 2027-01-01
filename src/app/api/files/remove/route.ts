@@ -1,4 +1,4 @@
-import { unlink, access, stat, mkdir } from "fs/promises";
+import { unlink, access, stat } from "fs/promises";
 import { NextResponse } from "next/server";
 import { constants } from "fs";
 import path from "path";

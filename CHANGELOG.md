@@ -11,6 +11,14 @@ Le voci si scrivono sotto **[Unreleased]** mentre si lavora; al rilascio `script
 
 ## [Unreleased]
 
+### Security
+- Corretta la lettura di file fuori dalla cartella degli upload in `/api/uploads`
+- `/api/data/addProject` ora richiede il login
+- Aggiornate le dipendenze vulnerabili, tra cui Next.js 16.5.3, React 19.3.1 e il driver MongoDB 7
+
+### Removed
+- Dipendenza `react-i18next`, non utilizzata
+
 ## [0.1.8] - 2027-01-01
 
 ### Added

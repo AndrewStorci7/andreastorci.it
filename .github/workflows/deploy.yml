@@ -1,21 +1,27 @@
-name: Production Release & Security Check
+name: Controlli di sicurezza e qualità
 
-# Trigger: Questo workflow parte SOLO quando pushi un tag che inizia con 'v'
+# La pubblicazione la fa Coolify: questo workflow controlla soltanto il codice.
 on:
   workflow_dispatch:
-  
   push:
-    tags:
-      - 'v*'
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
 
 jobs:
-  # JOB 1: Continuous Integration (Sicurezza e Qualità)
   security-and-quality:
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: ./andreastorci.it
+    # Le route API si connettono a MongoDB già durante la build:
+    # si usa un database vuoto, così la CI non tocca quello di produzione.
+    services:
+      mongodb:
+        image: mongo:8
+        ports:
+          - 27017:27017
 
     steps:
       - name: Checkout del codice
@@ -26,58 +32,21 @@ jobs:
         with:
           node-version: '24'
           cache: 'npm'
-          cache-dependency-path: andreastorci.it/package-lock.json
 
       - name: Installazione Dipendenze (Clean Install)
-        # 'npm ci' è più sicuro di 'install': usa esattamente le versioni del package-lock.json
+        # 'npm ci' usa esattamente le versioni del package-lock.json
         run: npm ci
 
       - name: Security Audit (Dipendenze)
-        # Fallisce se ci sono vulnerabilità critiche nelle librerie installate
+        # Fallisce con vulnerabilità alte o critiche
         run: npm audit --audit-level=high
 
       - name: Linting & Static Analysis
-        # Verifica regole ESLint (importante per la tua config eslint.config.mjs)
         run: npm run lint
 
       - name: Build di Prova
-        # Assicura che il progetto compili senza errori Next.js/TS
         run: npm run build
         env:
-          MONGODB_URI: ${{ secrets.MONGODB_URI }}
-          MONGODB_DB: ${{ secrets.MONGODB_DB }}
-          TOKEN_SECRET: ${{ secrets.TOKEN_SECRET }}
-
-  # JOB 2: Continuous Deployment (Rilascio)
-  # Parte solo se il Job 1 ha avuto successo
-  deploy:
-    needs: security-and-quality
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout del codice
-        uses: actions/checkout@v4
-
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT }}
-          passphrase: ${{ secrets.SSH_PASSPHRASE }}
-
-          # script_stop: true ferma tutto se un comando fallisce
-          script_stop: true 
-          script: |
-            export NVM_DIR="$HOME/.nvm"
-            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-            nvm use --lts
-            cd /var/www/andreastorci.it/andreastorci.it
-            git pull origin master
-            
-            npm ci
-            npm run build
-            
-            pm2 delete andreastorci.it || true
-            pm2 start npm --name "andreastorci.it" -- start
-            pm2 save
+          MONGODB_URI: mongodb://localhost:27017
+          MONGODB_DB: ci
+          TOKEN_SECRET: solo-per-la-build-di-prova
