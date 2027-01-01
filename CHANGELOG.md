@@ -9,3 +9,8 @@ Durante la beta le versioni sono `M.m.P-beta.N` dove `M` sta per **Major** e si 
 
 Le voci si scrivono sotto **[Unreleased]** mentre si lavora; al rilascio `scripts/release.sh` le sposta nella sezione della nuova versione.
 
+[Unreleased]
+
+### Added
+- **VERSION** e **CHANGELOG** file per la gestioen migliorata e centralizzata delle versioni
+- Questa la release di partenza per il vecchio stile del sito; stile minimal, semplice
