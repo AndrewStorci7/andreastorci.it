@@ -148,6 +148,10 @@ class SecurityTester:
             ('/api/update', 'POST'),
             ('/api/delete', 'POST'),
             ('/api/translate', 'POST'),
+            ('/api/data/addProject', 'POST'),
+            ('/api/data/addSkill', 'POST'),
+            ('/api/files/upload', 'POST'),
+            ('/api/files/remove', 'POST'),
         ]
         
         for endpoint, method in protected_endpoints:
@@ -341,6 +345,9 @@ class SecurityTester:
             '/package.json',
             '/.next/static',
             '/node_modules',
+            '/api/uploads/..%2fpackage.json',
+            '/api/uploads/..%2f..%2fpackage.json',
+            '/api/uploads/..%5cpackage.json',
         ]
         
         for file_path in sensitive_files:

@@ -11,11 +11,10 @@ export async function GET(request, { params }) {
         return new NextResponse('Directory di upload non configurata', { status: 500 });
     }
 
-    const filePath = path.join(uploadDir, filename);
+    const filePath = path.resolve(uploadDir, filename);
 
-    console.log(`Accessing file: ${filePath}`);
-
-    if (!fs.existsSync(filePath)) {
+    // filename arriva decodificato: "..%2f" diventa "../" e uscirebbe da uploadDir
+    if (path.dirname(filePath) !== path.resolve(uploadDir) || !fs.existsSync(filePath)) {
         return new NextResponse('Immagine non trovata', { status: 404 });
     }
 
@@ -38,7 +37,7 @@ export async function GET(request, { params }) {
                 'Cache-Control': 'public, max-age=31536000, immutable',
             },
         });
-    } catch (error) {
+    } catch {
         return new NextResponse('Errore server', { status: 500 });
     }
 }
