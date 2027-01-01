@@ -14,6 +14,7 @@ interface TableContextType extends TableProviderInterface {
     indexToDelete: number       // indice dell'elemento da eliminare
     setIndexToDelete: (i: number) => void // setter dell'indice
     contents: PossibleContent   // dati effettivi da visualizzare nella tabella
+    projects: Project[]         // Progetti
     reload: () => void          // ricarica i dati specifici della tabella con attributo impostata con `attribute`
     // upload?: string | null       // indica se è in corso un upload
     // setUpload?: (upload: string | null) => void // setter per l'upload
@@ -59,6 +60,7 @@ export const TableProvider = ({
     const { setLoader } = usePageSelector();
 
     const [contents, setContents] = useState<PossibleContent>(null);
+    const [projects, setProjects] = useState<Project[]>([]);
     const [index, setIndex] = useState<number>(-1);
     const [showAdd, setShowAdd] = useState<boolean>(false);
     // const [isUploading, setIsUploading] = useState<string | null>(null);
@@ -161,6 +163,9 @@ export const TableProvider = ({
             case "projects": {
                 content = await PersonalData.getProjects();
                 content = content.map((project: Project) => Object.values(project))
+                let data: Project[] | any = await PersonalData.getProjects();
+                // data = data.map((project: Project) => Object.values(project))
+                setProjects(data);
                 break;
             }
             case "skills": {
@@ -204,6 +209,7 @@ export const TableProvider = ({
             handleCancel,
             handleSave: _handleSave,
             contents,
+            projects,
             reload,
             // upload: isUploading,
             // setUpload: handleSetUpload

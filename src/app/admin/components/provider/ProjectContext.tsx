@@ -2,7 +2,7 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
 type PageState = {
-    type: "list" | "preview";
+    type: "list" | "expand";
 };
 
 type ProjectContextType = {
@@ -28,7 +28,7 @@ export const ProjectProvider = ({ children }: { children: ReactNode }) => {
     const switchType = () => {
         setCurrentState((prev) => {
             if (prev.type == 'list') {
-                return { ...prev, type: 'preview' };
+                return { ...prev, type: 'expand' };
             } else {
                 return { ...prev, type: 'list' };
             }

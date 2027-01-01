@@ -1,7 +1,7 @@
 import { ReactNode, MouseEventHandler } from "react";
 import { LogsTable } from "./DBTypes";
 
-export interface LanguageToTranslate {
+export type LanguageToTranslate = {
     lang?: Languages
 }
 
@@ -96,7 +96,7 @@ export interface ProjectsSectionData extends GeneralData {
     button: string;
 }
 
-export interface Project extends LanguageToTranslate{
+export interface Project extends LanguageToTranslate {
     // data: ProjectsSectionData;
     name: string;
     type: string;

@@ -1,11 +1,66 @@
-import { TableProvider } from "@components/table/provider/TableContext";
+import { TableProvider, useTable } from "@components/table/provider/TableContext";
 import { VoicesProps } from "@components/table/types";
 import PersonalInfo from "@ctypes/PersonalInfo";
-import { useNotification } from "../provider";
+import { ProjectProvider, useNotification, useProjectContext } from "../provider";
+import { styles } from "../table/style/style";
 import Table from "@components/table/Table";
 import "@astyle/wrapperPreviewStyle.css";
+import React, { useState } from "react";
+import { Plus } from 'lucide-react';
 import { Project } from "@ctypes";
-import React from "react";
+import Switch from "../edit/project/Switch";
+import Box from "../box/BoxProject";
+
+const ProjectPageContent = () => {
+
+    const [hovered, setHovered] = useState<boolean>(false);
+    const { setShowAdd, projects, contents, settings } = useTable();
+    const { currentState } = useProjectContext();
+    
+    /// On click handler per il bottone 
+    // di aggiunta di un nuovo progetto
+    const onClick = () => {
+        setShowAdd();
+    }
+
+    return (
+        <div>
+            <div className="flex justify-between items-center">
+                <div>
+                    <button
+                    onMouseEnter={() => setHovered(true)}
+                    onMouseLeave={() => setHovered(false)}
+                    className='' 
+                    style={{
+                        ...styles.actionButton,
+                        ...styles.addButton,
+                        ...(hovered ? styles.addButtonHovered : {})
+                    }}
+                    onClick={onClick}
+                    >
+                        <Plus size={12} />
+                        Aggiungi
+                    </button>
+                </div>
+                <div>
+                    <Switch />
+                </div>
+            </div>
+            <div>
+                {currentState.type === 'list' ? (
+                    <div className="wrapper relative">
+                        <Table settings={settings} contents={contents} />
+                    </div>
+                ) : (
+                    <div>
+                        <Box settings={settings} contents={projects} />
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+
+}
 
 const ProjectsPage = () => {
 
@@ -44,20 +99,20 @@ const ProjectsPage = () => {
     }
 
     return (
-        <TableProvider
-        settings={voices}
-        attribute="projects"
-        handleCancel={() => {}}
-        handleSave={(e) => handleSave(e as Project)}
-        data={{ 
-            dataKeys: ["name", "type", "description", "technologies", "link", "role", "image", "sku"],
-            dataValues: []
-        }}
-        >
-            <div className="wrapper relative">
-                <Table />
-            </div>
-        </TableProvider>
+        <ProjectProvider>
+            <TableProvider
+            settings={voices}
+            attribute="projects"
+            handleCancel={() => {}}
+            handleSave={(e) => handleSave(e as Project)}
+            data={{ 
+                dataKeys: ["name", "type", "description", "technologies", "link", "role", "image", "sku"],
+                dataValues: []
+            }}
+            >
+                <ProjectPageContent />
+            </TableProvider>
+        </ProjectProvider>
     );
 }
 

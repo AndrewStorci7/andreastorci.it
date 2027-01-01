@@ -181,6 +181,10 @@ body {
     gap: 1rem;
 }
 
+.gap-6 {
+    gap: 1.2rem;
+}
+
 .m-r-2 {
     margin-right: .5rem;
 }
@@ -392,4 +396,12 @@ input[type="checkbox"] {
 
 .titlepage h3 {
     font-weight: 500;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.object-cover {
+    object-fit: cover;
 }
