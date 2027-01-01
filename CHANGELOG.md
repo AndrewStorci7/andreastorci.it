@@ -11,6 +11,8 @@ Le voci si scrivono sotto **[Unreleased]** mentre si lavora; al rilascio `script
 
 ## [Unreleased]
 
+## [0.1.8] - 2027-01-01
+
 ### Added
 - **VERSION** e **CHANGELOG** file per la gestioen migliorata e centralizzata delle versioni
 - Questa la release di partenza per il vecchio stile del sito; stile minimal, semplice
