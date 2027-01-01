@@ -17,7 +17,7 @@ let client: MongoClient;
 let clientPromise: Promise<MongoClient>;
 
 if (!uri) {
-    throw new Error("⚠️ Devi definire MONGODB_URI nelle variabili d'ambiente");
+    throw new Error("Devi definire MONGODB_URI nelle variabili d'ambiente");
 }
 
 if (process.env.NODE_ENV === "development") {

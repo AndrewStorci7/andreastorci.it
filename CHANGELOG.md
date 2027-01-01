@@ -1,0 +1,11 @@
+# Changelog
+
+Tutte le modifiche rilevanti del sito `andreastorci.it` sono elencate qui.
+
+Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e la numerazione segue [Semantic Versioning](https://semver.org/lang/it/).
+Durante la beta le versioni sono `M.m.P-beta.N` dove `M` sta per **Major** e si incrementa quando ci sono modifiche maggiori, `m` sta per **Minor** e si incrementa quando ci sono modifiche minori, infine `P` sta per **Patch** e si incrementa quando avvengono piccole risoluzioni di bug.
+
+<!-- le regole e i passaggi di rilascio sono in [doc/versioni.md](doc/versioni.md). -->
+
+Le voci si scrivono sotto **[Unreleased]** mentre si lavora; al rilascio `scripts/release.sh` le sposta nella sezione della nuova versione.
+
